@@ -2,34 +2,31 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
-// This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
+// This runs in Node.js - Don't use client-side code here
+// (browser APIs, JSX, etc.)
 
 const config: Config = {
   title: 'HavenWiki',
   tagline: 'Dinosaurs are cool',
   favicon: 'img/logo.svg',
 
-  // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
-    v4: true, // Improve compatibility with the upcoming Docusaurus v4
+    v4: true,
   },
 
-  // Set the production url of your site here
-  url: 'https://HavenWoW.github.io',
-  // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
+  // GitHub Pages URL
+  url: 'https://havenwow.github.io',
   baseUrl: '/HavenWiki/',
 
-  // GitHub pages deployment config.
-  // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'HavenWoW', // Usually your GitHub org/user name.
-  projectName: 'HavenWiki', // Usually your repo name.
+  // GitHub repository information
+  organizationName: 'HavenWoW',
+  projectName: 'HavenWiki',
+
+  // Prevent URLs from ending with a trailing slash
+  trailingSlash: false,
 
   onBrokenLinks: 'throw',
 
-  // Even if you don't use internationalization, you can use this field to set
-  // useful metadata like html lang. For example, if your site is Chinese, you
-  // may want to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: 'en',
     locales: ['en'],
@@ -42,6 +39,7 @@ const config: Config = {
         docs: {
           sidebarPath: './sidebars.ts',
         },
+
         blog: {
           showReadingTime: true,
           feedOptions: {
@@ -49,6 +47,7 @@ const config: Config = {
             xslt: true,
           },
         },
+
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -57,17 +56,20 @@ const config: Config = {
   ],
 
   themeConfig: {
-    // Replace with your project's social card
     image: 'img/docusaurus-social-card.jpg',
+
     colorMode: {
       respectPrefersColorScheme: true,
     },
+
     navbar: {
       title: 'HavenWiki',
+
       logo: {
         alt: 'Haven Logo',
         src: 'img/logo.svg',
       },
+
       items: [
         {
           type: 'docSidebar',
@@ -75,7 +77,11 @@ const config: Config = {
           position: 'left',
           label: 'Tutorial',
         },
-        {to: '/blog', label: 'Blog', position: 'left'},
+        {
+          to: '/blog',
+          label: 'Blog',
+          position: 'left',
+        },
         {
           href: 'https://github.com/HavenWoW/BFA-HavenCore',
           label: 'GitHub',
@@ -83,8 +89,10 @@ const config: Config = {
         },
       ],
     },
+
     footer: {
       style: 'dark',
+
       links: [
         {
           title: 'Docs',
@@ -114,8 +122,10 @@ const config: Config = {
           ],
         },
       ],
+
       copyright: `Copyright © ${new Date().getFullYear()} HavenWiki, Inc. Built with Docusaurus.`,
     },
+
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
